@@ -1,0 +1,74 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #080fea 0%, #c4e1fa 100%) no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.checker-container {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  width: 45%;
+  padding: 25px;
+  margin: 20px 0;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+h2 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 95%;
+  height: 150px;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+  background: rgba(255,255,255,0.7);
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.output {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.6);
+  min-height: 100px;
+  line-height: 1.8;
+  font-size: 16px;
+  color: #333;
+}
+
+.misspelled {
+  text-decoration: underline wavy red;
+  cursor: pointer;
+  color: #d60000;
+  font-weight: 500;
+}

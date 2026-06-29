@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Spelling Checker</title>
+  <link rel="stylesheet" href="static.css">
+</head>
+<body>
+  <div class="checker-container">
+    <h2> AI Spelling Checker </h2>
+    <textarea id="inputText" placeholder="Type something here..."></textarea>
+    <button id="checkBtn" onclick="sendText()">Check Spelling</button>
+    <div class="output" id="outputText"></div>
+  </div>
+
+  <script>
+    async function sendText() {
+        const text = document.getElementById("inputText").value;
+        const btn = document.getElementById("checkBtn");
+        const out = document.getElementById("outputText");
+
+        if (!text || !text.trim()) {
+            out.innerText = "Please enter some text to correct.";
+            return;
+        }
+
+        btn.disabled = true;
+        out.innerText = "Checking...";
+
+        try {
+            const response = await fetch("/correct", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({}));
+                out.innerText = "Error: " + (err.error || response.statusText || response.status);
+            } else {
+                const data = await response.json();
+                out.innerText = data.corrected || "(no corrected text returned)";
+            }
+        } catch (e) {
+            out.innerText = "Network error: " + e.message;
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+  </script>
+</body>
+</html>
